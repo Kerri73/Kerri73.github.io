@@ -9,7 +9,7 @@
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const pile = document.createElement("i");
   pile.className = "paws-cleanup-pile";
-  pile.textContent = "💩";
+ 
   pile.setAttribute("aria-hidden", "true");
   let steps;
   let timer;

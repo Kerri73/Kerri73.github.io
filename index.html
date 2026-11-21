@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta name="description"
         content="Backyard Bomb Squad provides pet waste removal in Ogden, Roy, Layton, and surrounding Utah communities. Plan your cleanup mission and request a quote.">
@@ -10,6 +11,7 @@
     <link rel="stylesheet" href="paws-cleanup.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
+
 <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="yard-header">
@@ -107,7 +109,8 @@
                 </div>
                 <!-- ONE-TIME CLEANUP -->
                 <div class="service-card">
-                    <img src="images/Pet waste scoop with tied green bag-3.png" alt="Cleanup scoop and waste bag">
+                    <img src="images/Pet waste scoop with tied green bag-3.png" alt="Cleanup scoop and waste bag"
+                        style="display:block; width:100%; max-width:300px; height:auto; object-fit:contain; margin:0 auto;">
                     <h3>One-Time Bomb Disposal</h3>
                     <p>
                         Has your backyard become a disaster zone?
@@ -178,7 +181,7 @@
                 <p id="mission-note">Call or text us if an estimate does not appear.</p>
             </div>
             <a id="mission-text" class="mission-deploy" href="sms:+13852896637">
-                Text Us My Mission! →
+                Text Us! →
             </a>
             <p class="mission-fine-print">
                 This is an estimate. We’ll confirm your price before booking.
@@ -239,7 +242,7 @@
                     <p>Add $10 per visit.</p>
                 </div>
                 <div class="pricing-extra">
-                    <img src="images/paws-onetime.png" class="fee-mascot"
+                    <img src="images/paws-one-time.png" class="fee-mascot"
                         alt="Paws McClean holding a cleanup scoop and waste bag">
                     <h4>One-Time Bomb Disposal</h4>
                     <p>Starting at $50, based on yard condition.</p>
@@ -322,36 +325,32 @@
             </div>
         </section>
         <section id="ask-paws">
-            <h2>Got Questions? Ask Paws! 🐾</h2>
-            <p>A little mission briefing before we get scooping.</p>
+            <h2>Paws’s Field Notes 🐾</h2>
+            <p>Answers from Paws McClean, your cleanup captain.</p>
+
             <details>
-                <summary>Where does the Bomb Squad patrol?</summary>
-                <p>
-                    We serve Ogden, Roy, Layton, and surrounding Utah
-                    communities. Contact us to confirm service at your address!
-                </p>
+                <summary>Where does the Squad patrol?</summary>
+                <p>My patrol covers Ogden, Roy, Layton, and nearby Utah communities.
+                    Send us your ZIP code and we’ll confirm service at your address.</p>
             </details>
+
             <details>
-                <summary>Can I book just one cleanup?</summary>
-                <p>
-                    Absolutely! One-Time Bomb Disposal starts at $50.
-                    Your final quote depends on your yard’s size and condition.
-                </p>
+                <summary>Can I call in backup for just one cleanup?</summary>
+                <p>Absolutely. One-time cleanups start at $50. Your final quote
+                    depends on your yard’s size and condition.</p>
             </details>
+
             <details>
                 <summary>What if I have a whole squad of dogs?</summary>
-                <p>
-                    More dogs? We’ve got your backyard covered!
-                    For three or more dogs, contact us for a custom quote.
-                </p>
+                <p>That’s what the big bucket is for. If you have three or more dogs,
+                    get in touch for a custom quote.</p>
             </details>
+
             <details>
-                <summary>How do I deploy the squad?</summary>
-                <p>
-                    Call or text
+                <summary>How do I get Paws on patrol?</summary>
+                <p><a href="#join-route">Request your cleanup</a> or call us at
                     <a href="tel:+13852896637">(385) 289-6637</a>.
-                    Tell us your city, yard size, number of dogs,
-                    and preferred cleanup schedule.
+                    We’ll follow up to confirm your price and service day.
                 </p>
             </details>
         </section>
@@ -477,7 +476,7 @@
                     "Schedule: " + frequency.selectedOptions[0].text + "\n" +
                     "Website estimate: " + estimate + "\n" +
                     "My city: \nPlease confirm my quote and availability.";
-                textButton.href = "sms:+13852896637?body=" + encodeURIComponent(message);
+                textButton.href = "sms:+13852896637";
             }
             [yard, dogs, frequency].forEach(function (select) {
                 select.addEventListener("change", updateMission);
@@ -486,5 +485,48 @@
         })();
     </script>
     <script src="paws-entrance.js" defer></script>
+    <script>
+        (() => {
+            const price = document.getElementById("mission-price");
+            const result = price?.closest(".mission-result");
+            const yard = document.getElementById("mission-yard");
+            const dogs = document.getElementById("mission-dogs");
+            const frequency = document.getElementById("mission-frequency");
+            const form = document.getElementById("join-route");
+            if (!result || !yard || !dogs || !frequency || !form ||
+                document.getElementById("paws-briefing")) return;
+
+            const briefing = document.createElement("aside");
+            briefing.id = "paws-briefing";
+            briefing.setAttribute("aria-label", "Mission Briefing from Paws McClean");
+            briefing.style.cssText = "max-width:34rem;margin:1rem auto;padding:1rem;border:2px solid #578431;border-radius:16px;background:#f3f8e9;color:#233717;text-align:center";
+            briefing.innerHTML = '<strong>🐾 Mission Briefing from Paws McClean</strong>' +
+                '<p id="paws-briefing-message" role="status" style="margin:.5rem 0 1rem"></p>' +
+                '<a class="mission-deploy" href="#join-route">Request My Cleanup →</a>';
+            result.after(briefing);
+            const message = briefing.querySelector("#paws-briefing-message");
+
+            function updateBriefing() {
+                if (dogs.value === "3") {
+                    message.textContent = "A whole crew? I’m bringing the big bucket.";
+                } else if (frequency.value === "once") {
+                    message.textContent = "Calling in backup before the barbecue? Smart move.";
+                } else if (yard.value === "extra") {
+                    message.textContent = "Extra-large yard? Good thing I stretched.";
+                } else if (frequency.value === "biweekly") {
+                    message.textContent = "Every other week? I’ll keep my scoop ready.";
+                } else if (dogs.value === "2") {
+                    message.textContent = "Two suspects. One scoop. I like our odds.";
+                } else {
+                    message.textContent = "One suspect. Weekly patrol. I like our odds.";
+                }
+            }
+
+            [yard, dogs, frequency].forEach(field => field.addEventListener("change", updateBriefing));
+            updateBriefing();
+        })();
+    </script>
+
 </body>
+
 </html>

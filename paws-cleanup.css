@@ -1,8 +1,12 @@
-.paws-walk-stage { position: relative; }
+.paws-walk-stage {
+  position: relative;
+}
+
 .paws-visitor-sprite.paws-cleanup {
   background-image: url("images/paws-cleanup.png");
   background-size: 300% 100%;
 }
+
 .paws-walk-stage .paws-cleanup-pile {
   position: absolute;
   left: 85%;
@@ -15,4 +19,11 @@
   box-shadow: none;
   font: clamp(24px, 4vw, 34px)/1 sans-serif;
   pointer-events: none;
+  width: clamp(32px, 5vw, 48px);
+  height: clamp(23px, 3.6vw, 34px);
+  background:
+    radial-gradient(ellipse at center, #98613a 12%, #633c25 66%, transparent 72%) 57% 0 / 48% 48% no-repeat,
+    radial-gradient(ellipse at center, #865131 14%, #5a351f 67%, transparent 73%) 44% 45% / 76% 53% no-repeat,
+    radial-gradient(ellipse at center, #78492c 18%, #4e2d1c 68%, transparent 74%) center bottom / 100% 48% no-repeat;
+  border-radius: 56% 44% 35% 30% / 72% 65% 35% 28%;
 }
